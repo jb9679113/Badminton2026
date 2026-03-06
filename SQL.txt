@@ -1,0 +1,44 @@
+-- 1. 商品表 (Products)
+CREATE TABLE products (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,          -- 商品名称 (如: YY 99 Pro)
+    category TEXT,               -- 分类 (球拍/羽毛球/线/鞋)
+    brand TEXT,                  -- 品牌
+    spec TEXT,                   -- 规格 (4U/G5, 77速等)
+    stock_quantity INTEGER DEFAULT 0, -- 当前库存
+    cost_price REAL,             -- 最近采购单价
+    selling_price REAL           -- 零售单价
+);
+
+-- 2. 采购记录 (Purchases)
+CREATE TABLE purchases (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    product_id INTEGER,
+    supplier TEXT,               -- 供应商
+    quantity INTEGER,
+    unit_cost REAL,
+    total_cost REAL,
+    purchase_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(product_id) REFERENCES products(id)
+);
+
+-- 3. 销售记录 (Sales)
+CREATE TABLE sales (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    product_id INTEGER,
+    customer_name TEXT,
+    quantity INTEGER,
+    unit_price REAL,
+    total_revenue REAL,
+    sale_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(product_id) REFERENCES products(id)
+);
+
+-- 4. 财务流水 (Finance)
+CREATE TABLE finance_logs (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    type TEXT,                   -- 'INCOME' (销售) or 'EXPENSE' (采购)
+    amount REAL,
+    related_id INTEGER,          -- 关联的销售或采购ID
+    log_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

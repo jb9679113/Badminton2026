@@ -1,0 +1,9 @@
+山青浩然 ERP 是一款专为小型羽毛球器材商或俱乐部设计的通用型进销存管理系统。
+该系统基于 Python 和 PyQt6 开发，采用轻量级的 SQLite 数据库 ，旨在通过简洁
+直观的 GUI 界面简化采购、销售及库存管理流程。
+
+Shanqing Haoran ERP is a universal inventory management system (ERP) specifically 
+designed for small-scale badminton equipment retailers and clubs. Developed with 
+Python and PyQt6 and utilizing a lightweight SQLite database , it aims to simplify 
+procurement , sales , and inventory management processes through
+ a clean and intuitive GUI.
