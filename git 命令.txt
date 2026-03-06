@@ -1,0 +1,23 @@
+git init
+git add *（全部）git add "XXX/" "XXX/"（单个文件夹）
+git commit -m "first commit"
+打开git文件夹，右击config，打开VScode
+输入[user]
+email=XXXXX（GitHub注册邮箱）
+name=XXXXX（GitHub用户名）
+Ctrl+c保存
+按向上箭头，可直接复制上一条指令
+git remote add origin （复制主页“code”下面HTTP的连接）
+git push -u origin master就成功啦！
+【如果需要放在main里，而不是master里】
+git branch -m main（这步可以在前面git init之后就做）
+git push -u origin main（会报错，因为之前里面已经有了空仓库和readme）
+git push -u origin main --force 然后再补充readme就可以啦！
+【上传大文件之前的设置】
+可以在git remote add origin之前操作
+git lfs install
+git lfs track "*.h5"
+git add .gitattributes
+git add "*.h5"
+git commit -m "track large model files with Git LFS"
+git push
